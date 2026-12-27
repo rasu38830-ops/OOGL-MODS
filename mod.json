@@ -1,0 +1,11 @@
+{
+    "geode": "v3.0.0",
+    "gd": {
+        "android": "*"
+    },
+    "id": "oogl.mods",
+    "name": "OOGL MODS",
+    "version": "v1.0.0",
+    "developer": "OOGL",
+    "description": "OOGL MODS: Noclip, Infinite Jumps, AI (disabled)"
+}
