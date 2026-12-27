@@ -1,16 +1,20 @@
 cmake_minimum_required(VERSION 3.21)
 set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
-if (NOT DEFINED CMAKE_TOOLCHAIN_FILE)
-    if (EXISTS "$ENV{GEODE_SDK}/cmake/GeodeToolchain.cmake")
-        include("$ENV{GEODE_SDK}/cmake/GeodeToolchain.cmake")
-    endif()
+project(OOGLMods VERSION 1.0.0)
+
+if (NOT DEFINED ENV{GEODE_SDK})
+    message(FATAL_ERROR "Unable to find Geode SDK!")
+else()
+    message(STATUS "Found Geode: $ENV{GEODE_SDK}")
 endif()
 
-project(OOGLMods)
+add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
 add_library(${PROJECT_NAME} SHARED
     src/main.cpp
 )
 
-target_link_libraries(${PROJECT_NAME} Geode::Geode)
+setup_geode_mod(${PROJECT_NAME})
